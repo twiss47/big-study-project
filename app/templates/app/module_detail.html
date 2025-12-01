@@ -1,0 +1,100 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>ECOURSES - Online Courses</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="icon" href="{% static 'app/img/favicon.ico' %}" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'app/lib/bootstrap/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'app/lib/owlcarousel/assets/owl.carousel.min.css' %}">
+    <link rel="stylesheet" href="{% static 'app/lib/owlcarousel/assets/owl.theme.default.min.css' %}">
+    <link rel="stylesheet" href="{% static 'app/css/style.css' %}">
+</head>
+<body>
+
+    <!-- Topbar -->
+    <div class="container-fluid d-none d-lg-block">
+        <div class="row align-items-center py-4 px-xl-5">
+            <div class="col-lg-3">
+                <a href="{% url 'app:index' %}" class="text-decoration-none">
+                    <h1 class="m-0"><span class="text-primary">E</span>COURSES</h1>
+                </a>
+            </div>
+            <div class="col-lg-9 text-right">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'app:logout' %}" class="btn btn-danger py-2 px-4">Logout</a>
+                {% else %}
+                    <a href="{% url 'app:login' %}" class="btn btn-outline-primary py-2 px-4 mr-2">Login</a>
+                    <a href="{% url 'app:register' %}" class="btn btn-primary py-2 px-4">Join Now</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <!-- Topbar End -->
+
+    <!-- Hero / Module Header -->
+    <div class="container-fluid py-5" style="background: #f5f5f5;">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <h5 class="text-primary text-uppercase mb-3" style="letter-spacing: 5px;">Module</h5>
+                <h1>{{ module.title }}</h1>
+                <p>Duration: {{ module.time_length }}</p>
+            </div>
+            <!-- Breadcrumb -->
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb justify-content-center">
+                    <li class="breadcrumb-item"><a href="{% url 'app:index' %}">Home</a></li>
+                    <li class="breadcrumb-item"><a href="{% url 'app:course_detail' module.course.id %}">{{ module.course.title }}</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">{{ module.title }}</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Module Topics -->
+    <div class="container py-5">
+        <div class="row">
+            <!-- Topics list (left) -->
+            <div class="col-lg-4 mb-4">
+                <div class="bg-light p-4 rounded">
+                    <h4>Topics</h4>
+                    <ul class="list-unstyled">
+                        {% for topic in topics %}
+                            <li class="mb-2">
+                                <a href="{% url 'app:module_detail_topic' module.id topic.id %}"
+                                   class="{% if selected_topic.id == topic.id %}text-primary fw-bold{% endif %}">
+                                    {{ topic.title }}
+                                </a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Selected topic content (right) -->
+            <div class="col-lg-8">
+                <div class="bg-light p-4 rounded">
+                    {% if selected_topic %}
+                        <h3>{{ selected_topic.title }}</h3>
+                        <p>{{ selected_topic.content }}</p>
+
+                        {% if selected_topic.video_url %}
+                            <div class="embed-responsive embed-responsive-16by9 mt-3">
+                                <iframe class="embed-responsive-item" src="{{ selected_topic.video_url }}" allowfullscreen></iframe>
+                            </div>
+                        {% endif %}
+                    {% else %}
+                        <p>No topic selected.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
