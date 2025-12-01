@@ -44,7 +44,7 @@ class Course(models.Model):
     teacher = models.ForeignKey(Teacher, on_delete=models.SET_NULL, null=True, related_name='courses')
     description = models.TextField()
     image = models.ImageField(upload_to='courses/')
-    student_count = models.PositiveIntegerField(default=0)
+    student_count = models.PositiveIntegerField(null=True, blank=True)
     duration = models.CharField(max_length=50, default='1h 30m')
     module_count = models.PositiveIntegerField(default=0)
     price = models.DecimalField(max_digits=6, decimal_places=2)

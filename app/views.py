@@ -1,5 +1,5 @@
 from django.shortcuts import render, get_object_or_404, redirect
-from .models import Subject, Course, Module, Topic, Teacher, Testimonial, BlogPost
+from .models import  Course, Module, Topic, Teacher, Testimonial, BlogPost, Subject
 from django.contrib import messages
 from .forms import RegisterForm
 from django.contrib.auth import authenticate, login, logout
@@ -15,11 +15,14 @@ def home_view(request):
     teachers = Teacher.objects.all()
     testimonials = Testimonial.objects.all()
     posts = BlogPost.objects.all()
+    subjects = Subject.objects.all()  
+
     return render(request, 'app/index.html', {
         'courses': courses,
         'teachers': teachers,
         'testimonials': testimonials,
-        'posts': posts
+        'posts': posts,
+        'subjects': subjects,  
     })
 
 
@@ -123,3 +126,13 @@ def logout_view(request):
     logout(request)
     messages.success(request, "You have been logged out.")
     return redirect('app:index')
+
+
+
+def subject_detail(request, pk):
+    subject = get_object_or_404(Subject, pk=pk)
+    courses = subject.courses.all() 
+    return render(request, 'app/course_list.html', {
+        'subject': subject, 
+        'courses': courses
+    })

@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <title>All Courses</title>
+    <title>Courses</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Favicon -->
     <link href="{% static 'app/img/favicon.ico' %}" rel="icon">
@@ -47,17 +47,30 @@
         <div class="container py-5">
             <div class="text-center mb-5">
                 <h5 class="text-primary text-uppercase mb-3" style="letter-spacing: 5px;">Courses</h5>
+                {% if subject %}
+                <h1>{{ subject.title }} Courses</h1>
+                {% else %}
                 <h1>All Courses</h1>
+                {% endif %}
             </div>
+
             <div class="row">
                 {% for course in courses %}
                 <div class="col-lg-4 col-md-6 mb-4">
                     <div class="rounded overflow-hidden mb-2">
+                        {% if course.image %}
                         <img class="img-fluid" src="{{ course.image.url }}" alt="{{ course.title }}">
+                        {% else %}
+                        <img class="img-fluid" src="{% static 'app/img/default_course.jpg' %}" alt="{{ course.title }}">
+                        {% endif %}
                         <div class="bg-secondary p-4">
                             <div class="d-flex justify-content-between mb-3">
-                                <small class="m-0"><i class="fa fa-users text-primary mr-2"></i>{{ course.students_count }} Students</small>
-                                <small class="m-0"><i class="far fa-clock text-primary mr-2"></i>{{ course.duration }}</small>
+                                <small class="m-0">
+                                    <i class="fa fa-users text-primary mr-2"></i>{{ course.student_count|default:0 }} Students
+                                </small>
+                                <small class="m-0">
+                                    <i class="far fa-clock text-primary mr-2"></i>{{ course.duration }}
+                                </small>
                             </div>
                             <a class="h5" href="{% url 'app:course_detail' course.id %}">{{ course.title }}</a>
                             <div class="border-top mt-4 pt-4">
